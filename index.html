@@ -470,7 +470,7 @@ footer::before{
 .video-main img,.video-main video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 }
-.video-main video{display:none;background:#000;}
+.video-main video{display:block;background:#000;}
 .video-main.playing img{opacity:0;}
 .video-main.playing video{display:block;}
 .video-scrim{
@@ -503,8 +503,9 @@ footer::before{
   position:relative;flex:1;border-radius:18px;overflow:hidden;cursor:pointer;
   border:1px solid var(--border);min-height:110px;
 }
-.reel-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s;}
-.reel-card:hover img{transform:scale(1.06);}
+.reel-card img,.reel-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.reel-card video{background:#000;}
+.reel-card:hover img,.reel-card:hover video{transform:scale(1.06);}
 .reel-card::after{
   content:'';position:absolute;inset:0;
   background:linear-gradient(to top,rgba(13,31,20,.78),transparent 60%);
@@ -879,11 +880,9 @@ footer::before{
 
     <div class="video-layout">
       <!-- MAIN FEATURED VIDEO -->
-      <!-- Replace poster + <source src> below with your real store walkthrough video -->
       <div class="video-main reveal visible" id="mainVideo" onclick="playMainVideo()">
-        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=80" alt="Inside 7 Course Mart">
-        <video id="mainVideoEl" playsinline controls>
-          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        <video id="mainVideoEl" playsinline autoplay muted loop>
+          <source src="reel-1.mp4" type="video/mp4">
         </video>
         <div class="video-scrim"></div>
         <div class="video-caption">
@@ -895,44 +894,58 @@ footer::before{
 
       <!-- REEL-STYLE CLIPS — desktop stacked column -->
       <div class="reel-col">
-        <div class="reel-card reveal visible" style="transition-delay:.1s" onclick="openReel('https://www.w3schools.com/html/mov_bbb.mp4')">
-          <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=500&q=80" alt="Unboxing Japanese snacks">
+        <div class="reel-card reveal visible" style="transition-delay:.1s" onclick="openReel('reel-2.mp4')">
+          <video playsinline autoplay muted loop>
+            <source src="reel-2.mp4" type="video/mp4">
+          </video>
           <div class="reel-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="reel-meta"><b>Unboxing Japan Haul</b><span>Reel · 0:34</span></div>
+          <div class="reel-meta"><b>Reel 2</b><span>Looping reel</span></div>
         </div>
-        <div class="reel-card reveal visible" style="transition-delay:.2s" onclick="openReel('https://www.w3schools.com/html/mov_bbb.mp4')">
-          <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500&q=80" alt="Buldak ramen taste test">
+        <div class="reel-card reveal visible" style="transition-delay:.2s" onclick="openReel('reel-3.mp4')">
+          <video playsinline autoplay muted loop>
+            <source src="reel-3.mp4" type="video/mp4">
+          </video>
           <div class="reel-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="reel-meta"><b>Buldak Taste Test</b><span>Reel · 0:21</span></div>
+          <div class="reel-meta"><b>Reel 3</b><span>Looping reel</span></div>
         </div>
-        <div class="reel-card reveal visible" style="transition-delay:.3s" onclick="openReel('https://www.w3schools.com/html/mov_bbb.mp4')">
-          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Behind the counter">
+        <div class="reel-card reveal visible" style="transition-delay:.3s" onclick="openReel('reel-4.mp4')">
+          <video playsinline autoplay muted loop>
+            <source src="reel-4.mp4" type="video/mp4">
+          </video>
           <div class="reel-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="reel-meta"><b>Behind the Counter</b><span>Reel · 0:28</span></div>
+          <div class="reel-meta"><b>Reel 4</b><span>Looping reel</span></div>
         </div>
       </div>
 
       <!-- REEL-STYLE CLIPS — mobile horizontal swipe strip -->
       <div class="reel-strip">
-        <div class="reel-card" onclick="openReel('https://www.w3schools.com/html/mov_bbb.mp4')">
-          <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=400&q=80" alt="Unboxing Japanese snacks">
+        <div class="reel-card" onclick="openReel('reel-1.mp4')">
+          <video playsinline autoplay muted loop>
+            <source src="reel-1.mp4" type="video/mp4">
+          </video>
           <div class="reel-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="reel-meta"><b>Japan Haul</b><span>0:34</span></div>
+          <div class="reel-meta"><b>Reel 1</b><span>Looping</span></div>
         </div>
-        <div class="reel-card" onclick="openReel('https://www.w3schools.com/html/mov_bbb.mp4')">
-          <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80" alt="Buldak ramen taste test">
+        <div class="reel-card" onclick="openReel('reel-2.mp4')">
+          <video playsinline autoplay muted loop>
+            <source src="reel-2.mp4" type="video/mp4">
+          </video>
           <div class="reel-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="reel-meta"><b>Taste Test</b><span>0:21</span></div>
+          <div class="reel-meta"><b>Reel 2</b><span>Looping</span></div>
         </div>
-        <div class="reel-card" onclick="openReel('https://www.w3schools.com/html/mov_bbb.mp4')">
-          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Behind the counter">
+        <div class="reel-card" onclick="openReel('reel-3.mp4')">
+          <video playsinline autoplay muted loop>
+            <source src="reel-3.mp4" type="video/mp4">
+          </video>
           <div class="reel-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="reel-meta"><b>Counter</b><span>0:28</span></div>
+          <div class="reel-meta"><b>Reel 3</b><span>Looping</span></div>
         </div>
-        <div class="reel-card" onclick="openReel('https://www.w3schools.com/html/mov_bbb.mp4')">
-          <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=400&q=80" alt="Matcha prep">
+        <div class="reel-card" onclick="openReel('reel-4.mp4')">
+          <video playsinline autoplay muted loop>
+            <source src="reel-4.mp4" type="video/mp4">
+          </video>
           <div class="reel-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="reel-meta"><b>Matcha Prep</b><span>0:18</span></div>
+          <div class="reel-meta"><b>Reel 4</b><span>Looping</span></div>
         </div>
       </div>
     </div>
@@ -943,7 +956,7 @@ footer::before{
 <div class="video-modal" id="videoModal" onclick="if(event.target.id==='videoModal')closeReel()">
   <div class="video-modal-box">
     <div class="video-modal-close" onclick="closeReel()">✕</div>
-    <video id="modalVideoEl" playsinline controls autoplay></video>
+    <video id="modalVideoEl" playsinline controls autoplay muted loop></video>
   </div>
 </div>
 
@@ -1188,12 +1201,16 @@ function playMainVideo(){
   const vid=document.getElementById('mainVideoEl');
   if(wrap.classList.contains('playing'))return;
   wrap.classList.add('playing');
+  vid.controls=true;
   vid.play();
 }
 function openReel(src){
   const modal=document.getElementById('videoModal');
   const vid=document.getElementById('modalVideoEl');
   vid.src=src;
+  vid.currentTime=0;
+  vid.muted=true;
+  vid.loop=true;
   modal.classList.add('open');
   vid.play();
 }
